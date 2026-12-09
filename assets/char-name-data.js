@@ -118,7 +118,7 @@ window.CHARACTER_ALIASES = [
     { name: '靜奈', nameEN: 'Shizuna', id: 'H605', aliases: ['靜奈', 'Shizuna'] },
     { name: '蜜娜', nameEN: 'Mina', id: 'H804', aliases: ['蜜娜', '密娜'] },
     { name: '露西芙爾', nameEN: 'Luciphael', id: 'H185', aliases: ['露西芙爾', '暗醫生', '暗小總理'] },
-    { name: '沐夏吉賽爾', nameEN: 'Summer Breeze Giselle', id: 'H193', aliases: ['沐夏吉賽爾', '夏吉賽爾', '木夏吉賽爾', '木盾', '小木盾'] },
+    { name: '沐夏吉賽爾', nameEN: 'Summer Breeze Giselle', id: 'H193', aliases: ['沐夏吉賽爾', '夏吉賽爾', '木夏吉賽爾', '小木盾'] },
     { name: '蜜拉卡', nameEN: 'Mirach', id: 'H190', aliases: ['蜜拉卡', '大光盾', '光盾'] },
     { name: '極速的西爾維納', nameEN: 'Supersonic Silvina', id: 'H189', aliases: ['極速的西爾維納', '西爾維納', '水腿', '賽車手'] },
     { name: '蒂芬妮', nameEN: 'Tiffany', id: 'H610', aliases: ['蒂芬妮', '毒奶'] },
@@ -128,4 +128,5 @@ window.CHARACTER_ALIASES = [
     { name: '璐茜婭熊熊', nameEN: 'Teddy Lucia', id: 'H811', aliases: ['璐茜婭熊熊'] },
     { name: '慶典女王艾樂萊思', nameEN: 'Carnival Queen Ermes', id: 'H195', aliases: ['慶典女王艾樂萊思', '慶典艾樂萊思', '木艾樂萊思'] },
     { name: '漂泊者埃帕蒂', nameEN: 'Wanderer Apathy', id: 'H199', aliases: ['漂泊者埃帕蒂', '大左', '火埃帕蒂', '火蒂'] },
+    { name: '執法者維爾莉特', nameEN: 'Enforcer Veritte', id: 'H198', aliases: ['執法者維爾莉特', '律荷', '木盾'] },
 ];
