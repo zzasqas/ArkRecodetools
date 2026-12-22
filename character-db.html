@@ -8,7 +8,7 @@
     <meta property="og:description" content="Ark Re:Code 角色養成・配裝工具・對戰紀錄">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="./assets/brand.css">
-    <title>ArkRecode 角色資料庫 v1.6.1</title>
+    <title>ArkRecode 角色資料庫 v1.6.2</title>
     <meta http-equiv="Content-Security-Policy" 
           content="default-src 'self'; 
                    script-src 'self' https://unpkg.com https://cdn.tailwindcss.com https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval'; 
@@ -67,9 +67,9 @@
 </head>
 <body>
     <script src="./assets/header.js"></script>
-    <script src="./assets/char-name-data.js?v=20261125"></script>
+    <script src="./assets/char-name-data.js?v=20261222"></script>
     <div id="root"></div>
-    <div class="author-info">ArkRecode Character DB v1.6.1 | by zzas</div>
+    <div class="author-info">ArkRecode Character DB v1.6.2 | by zzas</div>
     <script type="text/babel">
         const { useState, useMemo, useCallback, useEffect } = React;
 
@@ -143,7 +143,7 @@
             { id: 66, nameCN: '靜奈',              nameEN: 'Shizuna',                  aliases: [],                           attribute: 'nature', job: 'caster',   rarity: 5 },
             { id: 67, nameCN: '蜜娜',              nameEN: 'Mina',                     aliases: ['密娜'],                     attribute: 'fire',   job: 'warrior',  rarity: 5 },
             { id: 68, nameCN: '露西芙爾',          nameEN: 'Luciphael',                aliases: ['暗醫生','暗小總理'],         attribute: 'dark',   job: 'medic',    rarity: 5 },
-            { id: 69, nameCN: '沐夏吉賽爾',        nameEN: 'Summer Breeze Giselle',    aliases: ['夏吉賽爾','木夏吉賽爾','木盾','小木盾'], attribute: 'nature', job: 'defender', rarity: 5 },
+            { id: 69, nameCN: '沐夏吉賽爾',        nameEN: 'Summer Breeze Giselle',    aliases: ['夏吉賽爾','木夏吉賽爾','小木盾'], attribute: 'nature', job: 'defender', rarity: 5 },
             { id: 70, nameCN: '蜜拉卡',            nameEN: 'Mirach',                   aliases: ['大光盾','光盾'],             attribute: 'light',  job: 'defender', rarity: 5 },
             { id: 71, nameCN: '極速的西爾維納',    nameEN: 'Supersonic Silvina',       aliases: ['西爾維納','水腿','賽車手'],   attribute: 'water',  job: 'vanguard', rarity: 5 },
             { id: 72, nameCN: '熾烈之心露比',      nameEN: 'Fiery Heart Rubi',         aliases: ['光阿姨','光RE','光露比'],     attribute: 'light',  job: 'vanguard', rarity: 5 },
@@ -157,6 +157,8 @@
             { id: 80, nameCN: '米德',              nameEN: 'Mead',                     aliases: ['星法'],                      attribute: 'light',  job: 'caster',   rarity: 5 },
             { id: 81, nameCN: '慶典女王艾樂萊思',  nameEN: 'Carnival Queen Ermes',     aliases: ['慶典艾樂萊思','木艾樂萊思'], attribute: 'nature', job: 'warrior',  rarity: 5 },
             { id: 82, nameCN: '漂泊者埃帕蒂',      nameEN: 'Wanderer Apathy',          aliases: ['大左','火埃帕蒂','火蒂'],    attribute: 'fire',   job: 'caster',   rarity: 5 },
+            { id: 83, nameCN: '諾雅爾',            nameEN: 'Noir',                     aliases: ['暗水奶'],                    attribute: 'dark',   job: 'medic',    rarity: 5 },
+            { id: 84, nameCN: '執法者維爾莉特',    nameEN: 'Lawbringer Veritte',       aliases: ['律荷','木盾'],               attribute: 'nature', job: 'defender', rarity: 5 },
         ];
 
         // ==================== ICON ====================

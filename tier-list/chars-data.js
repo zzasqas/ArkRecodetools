@@ -1,4 +1,4 @@
-// 自動從 chars.csv 轉換，版本：20261210
+// 自動從 chars.csv 轉換，版本：20261222
 // 欄位：name, star, element, role, totalSpd, totalAtk, totalDef, totalHp, critRate, critDmg
 window.CHARS_DATA = [
   {name:"奈蘭希爾",star:5,element:"火",role:"狙擊",totalSpd:124,totalAtk:1284,totalDef:536,totalHp:4976,critRate:15.0,critDmg:150.0},
@@ -203,4 +203,5 @@ window.CHARS_DATA = [
   {name:"慶典女王艾樂萊思",star:5,element:"木",role:"戰士",totalSpd:106,totalAtk:975,totalDef:653,totalHp:7054,critRate:50.0,critDmg:150.0},
   {name:"漂泊者埃帕蒂",star:5,element:"火",role:"術師",totalSpd:112,totalAtk:1413,totalDef:645,totalHp:4248,critRate:23.0,critDmg:150.0},
   {name:"執法者維爾莉特",star:5,element:"木",role:"重裝",totalSpd:104,totalAtk:894,totalDef:694,totalHp:7739,critRate:15.0,critDmg:150.0},
+  {name:"諾雅爾",star:5,element:"暗",role:"醫療",totalSpd:124,totalAtk:694,totalDef:655,totalHp:4855,critRate:15.0,critDmg:150.0},
 ];
