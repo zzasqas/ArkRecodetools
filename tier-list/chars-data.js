@@ -1,7 +1,7 @@
-// 自動從 chars.csv 轉換，版本：20261222
+// 自動從 chars.csv 轉換，版本：20261223
 // 欄位：name, star, element, role, totalSpd, totalAtk, totalDef, totalHp, critRate, critDmg
 window.CHARS_DATA = [
-  {name:"奈蘭希爾",star:5,element:"火",role:"狙擊",totalSpd:124,totalAtk:1284,totalDef:536,totalHp:4976,critRate:15.0,critDmg:150.0},
+  {name:"奈蘭希爾",star:5,element:"火",role:"狙擊",totalSpd:129,totalAtk:1284,totalDef:536,totalHp:4976,critRate:15.0,critDmg:150.0},
   {name:"璐茜婭",star:5,element:"火",role:"術師",totalSpd:110,totalAtk:1360,totalDef:652,totalHp:4895,critRate:23.0,critDmg:150.0},
   {name:"菲莉斯",star:5,element:"火",role:"戰士",totalSpd:102,totalAtk:966,totalDef:657,totalHp:7323,critRate:15.0,critDmg:150.0},
   {name:"夏妮",star:5,element:"火",role:"重裝",totalSpd:110,totalAtk:821,totalDef:648,totalHp:6752,critRate:15.0,critDmg:150.0},
@@ -85,7 +85,7 @@ window.CHARS_DATA = [
   {name:"異變的埃帕蒂",star:5,element:"暗",role:"先鋒",totalSpd:116,totalAtk:1284,totalDef:522,totalHp:5138,critRate:23.0,critDmg:150.0},
   {name:"異變的奧普懷妮",star:5,element:"暗",role:"戰士",totalSpd:102,totalAtk:966,totalDef:657,totalHp:7323,critRate:15.0,critDmg:150.0},
   {name:"使徒",star:5,element:"暗",role:"術師",totalSpd:110,totalAtk:1188,totalDef:627,totalHp:4491,critRate:27.0,critDmg:160.0},
-  {name:"異變的使徒",star:5,element:"暗",role:"術師",totalSpd:108,totalAtk:1316,totalDef:715,totalHp:4778,critRate:15.0,critDmg:150.0},
+  {name:"異變的使徒",star:5,element:"暗",role:"術師",totalSpd:108,totalAtk:1316,totalDef:815,totalHp:4778,critRate:15.0,critDmg:150.0},
   {name:"菲莉西婭",star:5,element:"暗",role:"戰士",totalSpd:105,totalAtk:1360,totalDef:585,totalHp:5849,critRate:15.0,critDmg:150.0},
   {name:"歐貝恩絲",star:5,element:"暗",role:"狙擊",totalSpd:114,totalAtk:1182,totalDef:571,totalHp:5299,critRate:15.0,critDmg:150.0},
   {name:"絕望的夏妮",star:5,element:"暗",role:"重裝",totalSpd:112,totalAtk:894,totalDef:694,totalHp:6840,critRate:15.0,critDmg:150.0},
@@ -204,4 +204,5 @@ window.CHARS_DATA = [
   {name:"漂泊者埃帕蒂",star:5,element:"火",role:"術師",totalSpd:112,totalAtk:1413,totalDef:645,totalHp:4248,critRate:23.0,critDmg:150.0},
   {name:"執法者維爾莉特",star:5,element:"木",role:"重裝",totalSpd:104,totalAtk:894,totalDef:694,totalHp:7739,critRate:15.0,critDmg:150.0},
   {name:"諾雅爾",star:5,element:"暗",role:"醫療",totalSpd:124,totalAtk:694,totalDef:655,totalHp:4855,critRate:15.0,critDmg:150.0},
+  {name:"聖夜綺夢克拉菈",star:5,element:"火",role:"術師",totalSpd:106,totalAtk:1197,totalDef:683,totalHp:4572,critRate:15.0,critDmg:150.0},
 ];

@@ -130,4 +130,5 @@ window.CHARACTER_ALIASES = [
     { name: '漂泊者埃帕蒂', nameEN: 'Wanderer Apathy', id: 'H199', aliases: ['漂泊者埃帕蒂', '大左', '火埃帕蒂', '火蒂'] },
     { name: '執法者維爾莉特', nameEN: 'Lawbringer Veritte', id: 'H198', aliases: ['執法者維爾莉特', '律荷', '木盾'] },
     { name: '諾雅爾', nameEN: 'Noir', id: 'H191', aliases: ['諾雅爾', '暗水奶'] },
+    { name: '聖夜綺夢克拉菈', nameEN: 'Everdream Clara', id: 'H194', aliases: ['聖夜綺夢克拉菈', '火雙子'] },
 ];
