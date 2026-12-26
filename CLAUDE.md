@@ -75,7 +75,7 @@ ArkRecodetools/
 ├── index.html                          # 主入口頁，工具導覽、使用說明、README 面板
 ├── battle-recorder.html                # 對戰紀錄器（v2.9.3）
 ├── character-db.html                   # 角色資料庫（v1.5.0）
-├── equip-optimizer.html                # 配裝計算器（v1.6.2）
+├── equip-optimizer.html                # 配裝計算器（v1.6.3）
 ├── roster-viewer.html                  # 角色列表檢視器（v1.0.4）：元素色卡、篩選、分享連結、匯出圖片、本機快取
 ├── roster-catalog.js                   # 完整角色目錄（id→名/英名/元素/職業/星），由 gen_roster_catalog.py 產生
 ├── arkrecode-roster-capture.user.js    # Tampermonkey 腳本：攔截登入 API 擷取角色清單（v1.0.3）

@@ -13,7 +13,7 @@
                script-src 'self' https://unpkg.com https://cdn.tailwindcss.com https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval';
                connect-src 'self' https://unpkg.com https://cdn.tailwindcss.com https://raw.githubusercontent.com https://www.google-analytics.com https://www.googletagmanager.com;
                style-src 'self' https://cdn.tailwindcss.com 'unsafe-inline';">
-<title>配裝計算器 v1.6.2 - ArkRecode Tools</title>
+<title>配裝計算器 v1.6.3 - ArkRecode Tools</title>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
@@ -270,14 +270,15 @@ function buildCandidates(char,allEquips,config){
   const numConstraints=Object.keys(constraints).length+(spdMax>0?1:0)+Object.keys(reqCounts).length;
   // ★ poolSize 控制基礎候選數；MAX_POOL_CAP 是每個 slot 的硬上限
   //   避免多屬性補充疊加後搜索空間爆炸 (e.g. 79^6 ≈ 2400億)
+  const MAX_POOL_CAP=poolCap; // 快速=12 / 標準=24 / 深度=36
   const poolSize=Math.min(MAX_POOL_CAP,isModeB?Math.max(20,topK+8):Math.max(topK+4,16));
-  const MAX_POOL_CAP=poolCap; // 快速=14 / 標準=28 / 深度=42
   const candidates={};
   SLOTS.forEach(slot=>{
     const all=bySlot[slot];
     const sorted=all.slice().sort((a,b)=>scoreEqForCandidate(b)-scoreEqForCandidate(a));
-    const combined=sorted.slice(0,poolSize);
-    const seen=new Set(combined.map(e=>e.oid));
+    // 套裝／速度／約束屬性的保底名額先進，剩餘名額才用高分裝備補滿；順序反過來會擠掉保底，變成找不到結果
+    const combined=[];
+    const seen=new Set();
     // helper: 補充至多 n 件、且總數不超過 MAX_POOL_CAP
     const addTop=(arr,n)=>{
       let added=0;
@@ -318,6 +319,9 @@ function buildCandidates(char,allEquips,config){
       const getter=statGetters[stat];if(!getter)return;
       addTop(all.slice().sort((a,b)=>getter(b)-getter(a)),5);
     });
+    addTop(sorted,poolSize);
+    // 高分在前：搜尋超時時，已跑過的是較好的組合
+    combined.sort((a,b)=>scoreEqForCandidate(b)-scoreEqForCandidate(a));
     candidates[slot]=combined;
   });
 
@@ -1392,7 +1396,7 @@ function App(){
 
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded flex items-center justify-center text-sm" style={{background:"linear-gradient(135deg,#3B82F6,#8B5CF6)"}}>⚔</div>
-            <h1 className="text-base font-bold tracking-wide" style={{color:"#93C5FD"}}>Ark Re:Code <span className="text-slate-500 font-normal">配裝計算器</span><span className="text-[15px] font-normal ml-2" style={{color:"#475569"}}>v1.6.2</span></h1>
+            <h1 className="text-base font-bold tracking-wide" style={{color:"#93C5FD"}}>Ark Re:Code <span className="text-slate-500 font-normal">配裝計算器</span><span className="text-[15px] font-normal ml-2" style={{color:"#475569"}}>v1.6.3</span></h1>
           </div>
           <button onClick={()=>setShowHelp(!showHelp)} className="text-[14px] text-slate-500 hover:text-blue-400 transition-colors border border-slate-800 hover:border-blue-900 px-2 py-1 rounded-full">
             {showHelp?"✕ 關閉":"? 說明"}
