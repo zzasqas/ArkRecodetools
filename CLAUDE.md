@@ -393,7 +393,7 @@ character-db.html **不會**自動讀 chars.csv，所有角色資料（nameCN/EN
 
 ### README.md 同時作為面板內容
 
-`README.md` 會被 `index.html` 動態 fetch 並解析顯示於 README 側邊面板。使用的是簡易自製 Markdown 解析器（支援 h1~h3、粗體、斜體、連結、code、hr、blockquote、清單），不支援表格渲染，勿在 README.md 中使用複雜 Markdown 語法。
+`README.md` 會被 `index.html` 動態 fetch 並解析顯示於 README 側邊面板。使用的是簡易自製 Markdown 解析器（支援 h1~h3、粗體、斜體、連結、code、hr、blockquote、清單、表格）。表格儲存格內不能放 `|`，也不支援合併儲存格；其他複雜 Markdown 語法請勿使用。
 
 ### 裝備部位判斷邏輯（equip-optimizer.html）
 

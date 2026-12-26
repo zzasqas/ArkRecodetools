@@ -139,6 +139,11 @@ header{border-bottom:1px solid var(--border);background:rgba(8,13,24,.88);backdr
 .md-content code{font-family:'Space Mono',monospace;font-size:12px;background:rgba(59,130,246,.1);color:var(--blue-l);padding:2px 6px;border-radius:4px;}
 .md-content pre{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0;overflow-x:auto;}
 .md-content pre code{background:transparent;padding:0;color:var(--text);}
+.md-content table{width:100%;border-collapse:collapse;margin:0 0 12px;}
+.md-content th,.md-content td{font-size:14px;line-height:1.6;text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--border);color:var(--muted);}
+.md-content th{color:#CBD5E1;font-weight:700;}
+.md-content th:not(:last-child),.md-content td:not(:last-child){white-space:nowrap;}
+.md-content td:first-child{color:#CBD5E1;}
 .md-content hr{border:none;border-top:1px solid var(--border);margin:20px 0;}
 .md-content strong{color:#CBD5E1;font-weight:700;}
 .md-content a{color:var(--teal);text-decoration:none;}
@@ -164,6 +169,7 @@ body.lang-en span[data-lang="en"]{display:inline;}
   .guide-grid{grid-template-columns:1fr;}
   .hero{padding:28px 0 16px;}
   .readme-panel{width:100vw;}
+  .md-content th:first-child,.md-content td:first-child{white-space:normal;min-width:5.5em;}
 }
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
@@ -647,6 +653,14 @@ function renderMarkdown(text){
     if(line.startsWith('> ')){html+='<blockquote><p>'+fmt(line.slice(2))+'</p></blockquote>';continue;}
     if(line.match(/^[\-\*] /)){html+='<ul><li>'+fmt(line.slice(2))+'</li></ul>';continue;}
     if(line.match(/^\d+\. /)){html+='<ol><li>'+fmt(line.replace(/^\d+\. /,''))+'</li></ol>';continue;}
+    // 表格：這行是 | 開頭，且下一行是 |---| 分隔線
+    if(line.startsWith('|')&&/^\|[\s:|-]*-[\s:|-]*\|\s*$/.test(lines[i+1]||'')){
+      const row=(l,tag)=>'<tr>'+l.trim().replace(/^\||\|$/g,'').split('|').map(c=>'<'+tag+'>'+fmt(c.trim())+'</'+tag+'>').join('')+'</tr>';
+      html+='<table><thead>'+row(line,'th')+'</thead><tbody>';
+      for(i+=2;i<lines.length&&lines[i].startsWith('|');i++)html+=row(lines[i],'td');
+      i--;
+      html+='</tbody></table>';continue;
+    }
     if(line.trim()===''){continue;}
     html+='<p>'+fmt(line)+'</p>';
   }
