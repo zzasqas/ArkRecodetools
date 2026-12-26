@@ -13,7 +13,7 @@
                script-src 'self' https://unpkg.com https://cdn.tailwindcss.com https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval';
                connect-src 'self' https://unpkg.com https://cdn.tailwindcss.com https://raw.githubusercontent.com https://www.google-analytics.com https://www.googletagmanager.com;
                style-src 'self' https://cdn.tailwindcss.com 'unsafe-inline';">
-<title>配裝計算器 v1.6.3 - ArkRecode Tools</title>
+<title>配裝計算器 v1.6.4 - ArkRecode Tools</title>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
@@ -527,7 +527,7 @@ function optimizeAsync(char,allEquips,config,bondAtk,bondHp,breakBonus,cancelRef
       return;
     }
 
-    if(progressCb)progressCb({checked,total:totalEst,found:results.length,totalFound,elapsed,phase:elapsed>30000?"搜索中（"+Math.floor(elapsed/1000)+"s，將於75s自動停止）":"搜索中"});
+    if(progressCb)progressCb({checked,total:totalEst,found:results.length,totalFound,elapsed,phase:elapsed>30000?"搜索中（"+Math.floor(elapsed/1000)+"s，將於"+Math.round(maxTime/1000)+"s自動停止）":"搜索中"});
 
     if(i0<n0&&cancelRef.current){
       scheduleNext();
@@ -1396,7 +1396,7 @@ function App(){
 
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded flex items-center justify-center text-sm" style={{background:"linear-gradient(135deg,#3B82F6,#8B5CF6)"}}>⚔</div>
-            <h1 className="text-base font-bold tracking-wide" style={{color:"#93C5FD"}}>Ark Re:Code <span className="text-slate-500 font-normal">配裝計算器</span><span className="text-[15px] font-normal ml-2" style={{color:"#475569"}}>v1.6.3</span></h1>
+            <h1 className="text-base font-bold tracking-wide" style={{color:"#93C5FD"}}>Ark Re:Code <span className="text-slate-500 font-normal">配裝計算器</span><span className="text-[15px] font-normal ml-2" style={{color:"#475569"}}>v1.6.4</span></h1>
           </div>
           <button onClick={()=>setShowHelp(!showHelp)} className="text-[14px] text-slate-500 hover:text-blue-400 transition-colors border border-slate-800 hover:border-blue-900 px-2 py-1 rounded-full">
             {showHelp?"✕ 關閉":"? 說明"}
@@ -1436,9 +1436,9 @@ function App(){
             <div><div className="text-blue-300 font-semibold mb-1">① 匯入資料</div><p className="text-slate-400">匯入角色 CSV 和裝備 JSON，或手動新增裝備。已內建測試角色。</p></div>
             <div><div className="text-blue-300 font-semibold mb-1">② 速度設定</div><p className="text-slate-400">設最低/最高速度後，速度只做門檻篩選，<b className="text-slate-200">不影響排序分數</b>。勾「追求最快」才讓速度參與排序。</p></div>
             <div><div className="text-blue-300 font-semibold mb-1">③ 其他屬性</div><p className="text-slate-400"><b className="text-slate-200">下限</b>=硬性門檻。<b className="text-slate-200">MAX+權重</b>=排序優先度。</p></div>
-            <div><div className="text-blue-300 font-semibold mb-1">④ 配裝 &amp; 鎖定</div><p className="text-slate-400">Top 8 組合，可停止搜索。鎖定後裝備不被其他角色配走。</p></div>
+            <div><div className="text-blue-300 font-semibold mb-1">④ 配裝 &amp; 鎖定</div><p className="text-slate-400">Top 8 組合，可停止搜索。要避開其他角色已鎖定的裝備，取消勾選「含已鎖定裝備」。</p></div>
           </div>
-          <p className="text-slate-500 text-[14px]">套裝：<span style={{color:"#F87171"}}>■ 紅=四件套</span>　<span style={{color:"#4ADE80"}}>■ 綠=二件套</span>　· 傷害指數 = 攻擊×(1+爆率×爆傷)</p>
+          <p className="text-slate-500 text-[14px]">套裝：<span style={{color:"#F87171"}}>■ 紅=四件套</span>　<span style={{color:"#4ADE80"}}>■ 綠=二件套</span>　· 傷害指數 = 攻擊×(1+爆率×(爆傷−100%))</p>
         </div>
       )}
 

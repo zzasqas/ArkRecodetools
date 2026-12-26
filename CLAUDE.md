@@ -74,8 +74,12 @@ Railway 的投票收集服務已停用。`tier-list.html` 的分級編輯、分�
 ArkRecodetools/
 ├── index.html                          # 主入口頁，工具導覽、使用說明、README 面板
 ├── battle-recorder.html                # 對戰紀錄器（v2.9.3）
-├── character-db.html                   # 角色資料庫（v1.5.0）
-├── equip-optimizer.html                # 配裝計算器（v1.6.3）
+├── character-db.html                   # 角色資料庫（v1.6.4）
+├── equip-optimizer.html                # 配裝計算器（v1.6.4）
+├── equip-audit.html                    # 裝備健檢（v1.1.0）：讀配裝計算器存在 localStorage 的裝備
+├── mechanics.html                      # 機制查表（v1.0.0），資料在 data/mechanics.js
+├── gvg-char-strength.html              # 團戰角色強度（產生檔，不要手改）
+├── stat-twins.html                     # 角色數值模板對照表，說明見 STAT_TWINS.md
 ├── roster-viewer.html                  # 角色列表檢視器（v1.0.4）：元素色卡、篩選、分享連結、匯出圖片、本機快取
 ├── roster-catalog.js                   # 完整角色目錄（id→名/英名/元素/職業/星），由 gen_roster_catalog.py 產生
 ├── arkrecode-roster-capture.user.js    # Tampermonkey 腳本：攔截登入 API 擷取角色清單（v1.0.3）
@@ -91,7 +95,7 @@ ArkRecodetools/
 │   └── community_gvg.json             # 社群 GvG 資料
 ├── scripts/
 │   └── gen_roster_catalog.py          # 從 chars.csv 產生 roster-catalog.js
-├── tier-list/                          # 社群 Tier List 前端與維護說明
+├── tier-list/                          # 社群 Tier List（v0.2.0）前端與維護說明
 ├── server/                             # Express 收集服務，部署於 Railway；僅接收主動提交的 Tier List 投票
 ├── README.md                           # 使用者說明文件（同時作為 index.html 的 README 面板內容）
 └── CLAUDE.md                           # 本檔案
@@ -191,6 +195,18 @@ GA 追蹤由 `assets/analytics.js` 統一處理（Measurement ID：`G-N546VFREGT
 - 計算符合條件的最佳 8 組裝備
 - 手動配套（ManualPicker）、多角色裝備鎖定（SuperLock）
 - 已配裝備可下載匯出，配置快取於 `localStorage`
+- 「含已鎖定裝備」預設勾選，會搜尋其他角色鎖定的裝備；超級鎖定則一律排除
+
+#### 候選池規則（`buildCandidates`，v1.6.3 起）
+
+搜尋是六個部位的窮舉，所以每個部位先篩成一小池，上限 `poolCap`：快速 12、標準 24、深度 36。順序不可對調：
+
+1. 先放保底名額：需求套裝、速度、有下限或有權重的屬性。
+2. 再用綜合分數高的裝備補滿。
+3. 最後依分數由高到低排序，超時停止時才會先試過較好的裝備。
+
+> ⚠️ 若先放高分裝備，快速模式的 12 個名額會被占滿，套裝或速度條件會變成找不到結果（2026-12-26 用 709 件裝備實測，14 組有 5 組失敗）。
+> ⚠️ `const` 在宣告前使用不會報錯：Babel 會轉成 `var`，值是 `undefined`。改候選池後要確認每個部位的候選數不是 0。
 
 ### `roster-viewer.html` — 角色列表檢視器（v1.0.4）
 
@@ -225,6 +241,17 @@ GA 追蹤由 `assets/analytics.js` 統一處理（Measurement ID：`G-N546VFREGT
 ---
 
 ## 開發注意事項
+
+### 版本號規則
+
+每個工具各自編版號，互不連動，相同號碼只是巧合。README 更新紀錄標題一律寫「版號 — 工具名：內容」。
+
+- 末碼：修 bug、改說明；角色資料庫新增角色或改數值也算
+- 中碼：新增使用者看得到的功能
+- 只改 `chars.csv` 不升配裝計算器的版號，只改 CSV 第一行的 `version:`
+- 還在 Beta、沒有版號的：RTA 對戰分析（含 `rta-char.html`）、團戰角色強度
+- `tier-list.html` 匯出 JSON 的 `version:'0.1.0'` 是檔案格式版本，不跟著畫面版號改
+- 角色列表檢視器、機制查表的頁面上沒有版號，只標在 README、首頁與本檔
 
 ### 版本號同步
 
@@ -372,11 +399,13 @@ character-db.html **不會**自動讀 chars.csv，所有角色資料（nameCN/EN
 
 靈燕外掛匯出的裝備 JSON **不含部位欄位**，部位須由程式推斷。遊戲靜態資料表以 StaticID 直查部位，但該表未隨 JSON 匯出，故採以下三層策略：
 
-#### 第一層：StaticID 末位數字（可信前綴集合）
+#### 第一層：特殊前綴對映表（SPECIAL_PFX_SLOT）
 
-`RELIABLE_PFX` 列出已知符合「末位數字 1-6 = 部位」慣例的前綴；  
-`buildDynReliablePfx()` 在解析時掃描整包 JSON，以武器(1)、頭盔(2)、鎧甲(3) 的固定主屬性作驗證基準，自動偵測新前綴並加入可信集。  
-**注意**：鞋子(6) 主屬性並非固定為速度值，攻擊%/生命%/防禦% 均可出現，不得列為驗證基準。
+E042～E045、E050 不符合「末位 1-6 = 部位」慣例，以主屬性→部位個別對映。新增時需由玩家回報後手動補入。
+
+#### 第二層：StaticID 末位數字（普遍規則）
+
+不在特殊表內、末位是 1-6 的，直接對應部位，不需要前綴白名單。
 
 | 末位數字 | 部位 |
 |----------|------|
@@ -386,11 +415,6 @@ character-db.html **不會**自動讀 chars.csv，所有角色資料（nameCN/EN
 | 4 | 項鍊 |
 | 5 | 戒指 |
 | 6 | 鞋子 |
-
-#### 第二層：特殊前綴對映表（SPECIAL_PFX_SLOT）
-
-部分付費紅色裝備前綴不符合 1-6 慣例（如 E050，整組為飾品類，末位數字無法對應標準部位）。  
-此類前綴以 `SPECIAL_PFX_SLOT` 物件記錄主屬性→部位的個別對映，需由玩家回報後手動補入。
 
 #### 第三層：主屬性 Fallback
 
@@ -402,9 +426,9 @@ character-db.html **不會**自動讀 chars.csv，所有角色資料（nameCN/EN
 | SpeedValue（速度值） | 鞋子 | ✓ 唯一 |
 | CriticalRate / CriticalDamageRate（暴率/暴傷） | 項鍊 | ✓ 項鍊獨有 |
 | EffectHitRate / ResistanceRate（命中/抗性） | 戒指 | ✓ 戒指獨有 |
-| AttackRate / HPRate / DefenceRate（攻擊%/生命%/防禦%） | 項鍊（fallback） | ✗ 三部位共用，**無法靠主屬性分辨** |
+| AttackRate / HPRate / DefenceRate（攻擊%/生命%/防禦%） | 由使用者確認 | ✗ 三部位共用，**無法靠主屬性分辨** |
 
-攻擊%/生命%/防禦% 三種主屬性同時可出現於項鍊、戒指、鞋子，Fallback 一律給「項鍊」，對戒指與鞋子而言是錯誤的。唯有靠第一層或第二層才能正確判斷。
+攻擊%/生命%/防禦% 三種主屬性同時可出現於項鍊、戒指、鞋子，無法靠主屬性判斷，會跳出部位確認視窗請使用者選。
 
 #### localStorage 部位 Mapping 持久化
 
@@ -415,10 +439,8 @@ key：`arkrecode_slot_map`，格式 `{StaticID: "部位"}`（例：`{"E0501":"�
 
 #### 新增特殊裝備前綴的處理流程
 
-1. 若新前綴有武器/頭盔/鎧甲件 → `buildDynReliablePfx()` 會自動偵測，無需手動處理。
-2. 若新前綴只有飾品/鞋子件（無法自動偵測）→ 請玩家對照遊戲確認部位後：
-   - 符合 1-6 慣例 → 加入 `RELIABLE_PFX`
-   - 不符合慣例 → 加入 `SPECIAL_PFX_SLOT`
+1. 符合末位 1-6 慣例 → 不用處理。
+2. 不符合慣例 → 請玩家對照遊戲確認部位後，加入 `SPECIAL_PFX_SLOT`。
 
 ---
 

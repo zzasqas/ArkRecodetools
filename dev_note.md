@@ -152,5 +152,6 @@ Object.keys(localStorage).filter(k => k.startsWith('arkrecode')).forEach(k => lo
 | 白屏 | Babel + JSX 內使用反引號 | 全部改字串拼接 |
 | 推薦配裝讀不到 | localStorage 過度快取 | v1.3.6 改為每次 fetch |
 | 角色切換設定消失 | `lockRes` 未使用 `res.charName` | 已修正，使用 charName |
-| 候選池爆炸 | MAX_POOL_CAP 未設上限 | 硬上限 28，快速模式 14 |
+| 候選池爆炸 | MAX_POOL_CAP 未設上限 | 每部位硬上限：快速 12、標準 24、深度 36 |
+| 候選池漏掉高分裝備 | `MAX_POOL_CAP` 在 `const` 宣告前就被使用；Babel 轉成 `var` 後不報錯，只變成 `undefined`，高分候選整批消失 | v1.6.3 已修。只對調宣告順序會擠掉套裝／速度保底名額，詳見 `CLAUDE.md`「候選池規則」 |
 | 副屬性名可能夾帶 HTML | `PROP_MAP[PropertyType] \|\| PropertyType`，匯入 JSON 若帶未收錄的 type，原字串直通 `dangerouslySetInnerHTML` | 已修，輸出點加 `escH()`（2026-09-02） |
